@@ -9,7 +9,7 @@
 - Windows use Rufus
 - Linux use KDE-ISO-Image-Writer
 
-### OS/Window Manager
+### Desktop Environment
 
 - KDE Plasma
 
@@ -21,11 +21,38 @@
 - Ghostty
 - Blueprint
 - Neovim
+- Herdr
 
 ### Secondary Installs
 
 - Discord
 - Steam
+
+### Necessities
+
+#### Clipboard Install on KDE Plasma
+
+<!-- Wayland Clipboard -->
+- sudo pacman -S wl-clipboard
+
+#### Install AUR helper
+
+- git clone https://aur.archlinux.org/paru.git 
+- cd paru
+- makepkg -si
+
+#### Open-logi for MX Master 4 mouse
+
+- paru -S openlogi 
+- Choose openlogi-bin version
+
+#### KWin Scripts
+
+- Dynamic Workspace
+
+#### Session Management
+
+- Session Restore turn off
 
 ## 3. Change System Settings
 
@@ -81,7 +108,6 @@ Path = ~/Documents/Linux-Notes/wallpaper/wall1.png
 #### Permanent Fix
 
 - echo "options hid_apple fnmode=2" | sudo tee /etc/modprobe.d/hid_apple.conf
-
 - sudo mkinitcpio -P
 
 ### Lofree Flow Lite Fn keys flipped fix
@@ -94,7 +120,6 @@ Path = ~/Documents/Linux-Notes/wallpaper/wall1.png
 
 - echo "options hid_apple fnmode=2" \| sudo tee /etc/modprobe.d/20_lofree_fn_mode_fix.conf
 
-### Clipboard Install on KDE Plasma
+#### Overwrite fish fastfetch
 
-<!-- Wayland Clipboard -->
-- sudo pacman -S wl-clipboard
+- cd ~/.config/fish/fish.config
