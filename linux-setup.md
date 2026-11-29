@@ -17,11 +17,10 @@
 
 ### First Installs
 
-- Zen Browser
-- Ghostty
-- Blueprint
-- Neovim
-- Herdr
+- Flatpak (Pacman)
+- Zen Browser (Flatpak)
+- Ghostty (Pacman)
+- Neovim (Pacman) Herdr (Curl) GParted (Pacman)
 
 ### Secondary Installs
 
@@ -97,7 +96,43 @@ Path = ~/Documents/Linux-Notes/wallpaper/wall1.png
 - System Tray (Always Show Battery)
 - KDE Control Station (Theme: Control Center)
 
-## 5. Miscelanious Fixes
+## 5. Mounting Second Nvme Drive and Creating a mount target
+
+1. Get the UUID of the target drive
+```
+blkid -s UUID -o value /dev/nvme*n*p*
+```
+
+2. Make directory for the target mount directory
+```
+sudo mkdir -p /mnt/drive2/
+```
+
+3. Verify the directory is made
+```
+ls -ld /mnt/drive2/
+```
+4. Edit /etc/fstab to include the new mount directory as the target drive
+```
+SUDO_EDITOR=nvim sudoedit /etc/fstab
+```
+
+5. Add in the last line of fstab ⬇️
+```
+UUID="Target_UUID" /mnt/drive2    btrfs   defaults,nofail,compress=zstd 0 0
+```
+
+6. Mount all
+```
+sudo mount -a
+```
+
+7. Testing
+```
+cd /mnt/drive2/
+```
+
+## 6. Miscelanious Fixes
 
 ### Aula F75 Max Fn keys flipped fix
 
